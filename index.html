@@ -6,7 +6,7 @@
   <title>حديقتك | خدمة عناية بالحدائق في مصر</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-contact-phone="201155512345">
   <header class="hero">
     <nav class="topbar">
       <span class="brand">🌿 حديقتك</span>
@@ -55,8 +55,8 @@
       <h2>تواصل معنا</h2>
       <p>ابدأ الآن واحصل على معاينة أولية مجانية داخل القاهرة الكبرى.</p>
       <div class="contact-actions">
-        <a class="btn whatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب</a>
-        <a class="btn call" href="tel:+201000000000">اتصال مباشر</a>
+        <a class="btn whatsapp" href="#" target="_blank" rel="noopener" data-contact-link="whatsapp">واتساب</a>
+        <a class="btn call" href="#" data-contact-link="call">اتصال مباشر</a>
       </div>
     </section>
   </main>
@@ -64,5 +64,17 @@
   <footer>
     <p>© 2026 حديقتك - جميع الحقوق محفوظة</p>
   </footer>
+  <script>
+    (function () {
+      const phone = document.body.dataset.contactPhone;
+      if (!phone) return;
+
+      const whatsappLink = document.querySelector('[data-contact-link="whatsapp"]');
+      const callLink = document.querySelector('[data-contact-link="call"]');
+
+      if (whatsappLink) whatsappLink.href = `https://wa.me/${phone}`;
+      if (callLink) callLink.href = `tel:+${phone}`;
+    })();
+  </script>
 </body>
 </html>
